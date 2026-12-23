@@ -3752,8 +3752,12 @@ if (document.readyState !== "loading") {
       }
     }
 
-    button.textContent =
+        const buttonLabel =
       currentLanguage === "en" ? "日本語" : "English";
+
+    if (button.textContent !== buttonLabel) {
+      button.textContent = buttonLabel;
+    }
 
     document.documentElement.lang = currentLanguage;
   }
