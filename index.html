@@ -498,8 +498,10 @@ body.dev-mode .dev-only {
         <label for="budget">予算（円）</label>
         <input id="budget" type="number"
           min="0" step="10000" value="300000">
-      </div>
-
+     <div class="small muted" id="exchangeRateNote">
+  固定為替レート：1 USD = 161.60 JPY（2026年12月23日時点）。USD表示はこの固定レートに基づく概算です。
+</div>
+   
       <div class="field">
         <label for="targetCoverage">目標カバー率（%）</label>
         <input id="targetCoverage" type="number"
@@ -1024,8 +1026,43 @@ function getAPById(id) {
   return state.accessPoints.find(ap => ap.id === id) || null;
 }
 
+const USD_JPY_RATE = 161.60;
+
 function yen(value) {
-  return Math.round(value).toLocaleString("ja-JP") + "円";
+  const amount = Number(value || 0);
+
+  if (document.documentElement.lang === "en") {
+    return (amount / USD_JPY_RATE).toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+  }
+
+  return Math.round(amount).toLocaleString("ja-JP") + "円";
+}
+
+function getBudgetJPY() {
+  const amount = Number(getElement("budget")?.value || 0);
+
+  return document.documentElement.lang === "en"
+    ? amount * USD_JPY_RATE
+    : amount;
+}
+
+function convertBudgetInput(nextLanguage) {
+  const input = getElement("budget");
+  if (!input) return;
+
+  const amount = Number(input.value || 0);
+  const currentLanguage = document.documentElement.lang;
+
+  if (nextLanguage === "en" && currentLanguage !== "en") {
+    input.value = (amount / USD_JPY_RATE).toFixed(2);
+    input.step = "10";
+  } else if (nextLanguage !== "en" && currentLanguage === "en") {
+    input.value = Math.round(amount * USD_JPY_RATE);
+    input.step = "10000";
+  }
 }
 
 function clamp(value, min, max) {
@@ -2945,11 +2982,13 @@ function updateProfileInfo() {
   state.selectedProfile = profileId;
 
   el.textContent =
-    `${profile.model} / ${profile.price.toLocaleString("ja-JP")}円 / 仮登録値`;
-}
+   profile.model + " / " + yen(profile.price) + " / " +
+  (document.documentElement.lang === "en"
+    ? "Provisional Value"
+    : "仮登録値");
 
 function updateBudgetDisplay() {
-  const budget = Number(getElement("budget")?.value || 0);
+  const budget = getBudgetJPY();
   const target = Number(getElement("targetCoverage")?.value || 0);
 
   state.budget = budget;
@@ -2957,8 +2996,7 @@ function updateBudgetDisplay() {
 
   const budgetLabel = getElement("budgetValue");
   if (budgetLabel) {
-    budgetLabel.textContent = `${budget.toLocaleString("ja-JP")}円`;
-  }
+   budgetLabel.textContent = yen(budget);
 
   const targetLabel = getElement("targetCoverageValue");
   if (targetLabel) {
@@ -3348,7 +3386,7 @@ function registerEvents() {
 
   on("runOptimization", "click", () => {
     state.budget = Number(getElement("budget")?.value || 0);
-    state.targetCoverage = Number(getElement("targetCoverage")?.value || 0);
+    state.budget = getBudgetJPY();
 
     state.optimizationMode =
       getElement("optimizationMode")?.value || "budget";
