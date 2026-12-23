@@ -3654,7 +3654,8 @@ if (document.readyState !== "loading") {
   const button = document.getElementById("languageToggle");
   if (!button) return;
 
-  let currencyInitialized = false;
+  let currentLanguage = "en";
+let currencyInitialized = false;
 
   
   const translations = {
@@ -3855,6 +3856,8 @@ if (document.readyState !== "loading") {
   });
 
   translatePage();
+updateProfileInfo();
+updateBudgetDisplay();
 })();
 </script>
 </body>
