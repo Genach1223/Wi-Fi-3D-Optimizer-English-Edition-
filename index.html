@@ -3846,15 +3846,20 @@ let currencyInitialized = false;
   updateProfileInfo();
   updateBudgetDisplay();
 });
-  const observer = new MutationObserver(function () {
+  let translationTimer = null;
+
+const observer = new MutationObserver(function () {
+  clearTimeout(translationTimer);
+
+  translationTimer = setTimeout(function () {
     translatePage();
-  });
+  }, 100);
+});
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
-
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
   translatePage();
 updateProfileInfo();
 updateBudgetDisplay();
