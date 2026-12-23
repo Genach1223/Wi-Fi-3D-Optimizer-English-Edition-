@@ -3657,7 +3657,22 @@ if (document.readyState !== "loading") {
 
   let currentLanguage = "en";
 let currencyInitialized = false;
-let currencyInitWaiting = false;
+
+function convertBudgetInput(nextLanguage) {
+  const input = document.getElementById("budget");
+  if (!input) return;
+
+  const amount = Number(input.value || 0);
+  const current = document.documentElement.lang;
+
+  if (nextLanguage === "en" && current !== "en") {
+    input.value = (amount / 161.60).toFixed(2);
+    input.step = "10";
+  } else if (nextLanguage !== "en" && current === "en") {
+    input.value = Math.round(amount * 161.60);
+    input.step = "10000";
+  }
+}
 
   
   const translations = {
@@ -3800,17 +3815,8 @@ let currencyInitWaiting = false;
 
   function translatePage(root) {
    if (!currencyInitialized) {
-  if (typeof window.convertBudgetInput === "function") {
-    window.convertBudgetInput(currentLanguage);
-    currencyInitialized = true;
-  } else if (!currencyInitWaiting) {
-    currencyInitWaiting = true;
-    window.addEventListener("wifiBudgetReady", function () {
-      window.convertBudgetInput(currentLanguage);
-      currencyInitialized = true;
-      currencyInitWaiting = false;
-    }, { once: true });
-  }
+  convertBudgetInput(currentLanguage);
+  currencyInitialized = true;
 }
     const walker = document.createTreeWalker(
   root || document.body,
@@ -3848,7 +3854,7 @@ let currencyInitWaiting = false;
     button.addEventListener("click", function () {
   const nextLanguage = currentLanguage === "en" ? "ja" : "en";
 
- window.convertBudgetInput(nextLanguage);
+ convertBudgetInput(nextLanguage);
 
   currentLanguage = nextLanguage;
   translatePage();
