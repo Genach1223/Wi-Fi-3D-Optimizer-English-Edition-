@@ -3268,24 +3268,25 @@ function exportPDF() {
       </style>
     </head>
     <body>
-      <h1>Wi-Fi配置検討レポート</h1>
-      <p>作成日時：${new Date().toLocaleString("ja-JP")}</p>
+          <h1>${isEnglish ? "Wi-Fi Deployment Planning Report" : "Wi-Fi配置検討レポート"}</h1>
+      <p>${isEnglish ? "Generated: " : "作成日時："}${new Date().toLocaleString(isEnglish ? "en-US" : "ja-JP")}</p>
 
-      <h2>1. 建物概要</h2>
+      <h2>1. ${isEnglish ? "Building Overview" : "建物概要"}</h2>
       <table>
-        <tr><th>階数</th><td>${state.building.floors}階</td></tr>
-        <tr><th>階高</th><td>${state.building.floorHeight}m</td></tr>
-        <tr><th>区画寸法</th><td>${state.building.cellWidth}m × ${state.building.cellDepth}m</td></tr>
-        <tr><th>評価区画数</th><td>${state.zones.length}</td></tr>
+        <tr><th>${isEnglish ? "Number of Floors" : "階数"}</th><td>${state.building.floors}${isEnglish ? "" : "階"}</td></tr>
+        <tr><th>${isEnglish ? "Floor Height" : "階高"}</th><td>${state.building.floorHeight} m</td></tr>
+        <tr><th>${isEnglish ? "Cell Dimensions" : "区画寸法"}</th><td>${state.building.cellWidth} m × ${state.building.cellDepth} m</td></tr>
+        <tr><th>${isEnglish ? "Evaluated Zones" : "評価区画数"}</th><td>${state.zones.length}</td></tr>
       </table>
 
-      <h2>2. 配置・費用</h2>
+      <h2>2. ${isEnglish ? "AP Deployment & Cost" : "配置・費用"}</h2>
       <table>
-     <tr><th>AP総数</th><td>${state.accessPoints.length}台</td></tr>
-<tr><th>合計費用</th><td>${stats.cost.toLocaleString("ja-JP")}円</td></tr>
-        <tr><th>予算</th><td>${Number(state.budget || 0).toLocaleString("ja-JP")}円</td></tr>
-        <tr><th>全体カバー率</th><td>${stats.coverage.toFixed(1)}%</td></tr>
-        <tr><th>優先エリアカバー率</th><td>${stats.priorityCoverage === null ? "対象なし" : stats.priorityCoverage.toFixed(1) + "%"}</td></tr>
+        <tr><th>${isEnglish ? "Total APs" : "AP総数"}</th><td>${state.accessPoints.length}${isEnglish ? "" : "台"}</td></tr>
+        <tr><th>${isEnglish ? "Total Cost" : "合計費用"}</th><td>${isEnglish ? yen(stats.cost) : yen(stats.cost)}</td></tr>
+        <tr><th>${isEnglish ? "Budget" : "予算"}</th><td>${isEnglish ? yen(getBudgetJPY()) : yen(Number(state.budget || 0))}</td></tr>
+        <tr><th>${isEnglish ? "Overall Coverage" : "全体カバー率"}</th><td>${stats.coverage.toFixed(1)}%</td></tr>
+        <tr><th>${isEnglish ? "Priority Area Coverage" : "優先エリアカバー率"}</th><td>${stats.priorityCoverage === null ? (isEnglish ? "None" : "対象なし") : stats.priorityCoverage.toFixed(1) + "%"}</td></tr>
+      </table>  
       </table>
 
       <h2>3. AP機種一覧</h2>
