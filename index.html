@@ -1857,14 +1857,52 @@ function showOptimizationResult(result) {
 
   const en = document.documentElement.lang === "en";
 
-  element.innerHTML =
-    `DIL0DIL1
+  const status = result.reached
+    ? (en ? "Target Achieved" : "目標達成")
+    : (en ? "Target Not Achieved" : "目標未達");
+
+  const priority = result.priorityImprovement === null
+    ? (en ? "None" : "対象なし")
+    : "+" + result.priorityImprovement.toFixed(1) +
+      (en ? " points" : "ポイント");
+
+  const evaluation = en
+    ? (result.reached
+        ? "Target coverage achieved."
+        : "Target coverage not achieved.")
+    : result.reason;
+
+  const html = [
+    "<b>" + status + "</b><br>",
+    (en ? "Additional APs: " : "設置AP追加：") +
+      result.placed.length + (en ? "" : "台") + "<br>",
+    (en ? "Budget Used: " : "使用予算：") +
+      yen(result.spent) + "<br>",
+    (en ? "Remaining Budget: " : "残予算：") +
+      yen(result.remaining) + "<br>",
+    (en ? "Overall Coverage: " : "全体カバー率：") +
+      result.initialCoverage.toFixed(1) + "% → " +
+      result.stats.coverage.toFixed(1) + "%<br>",
+    (en ? "Improvement: +" : "改善量：+") +
+      result.improvement.toFixed(1) +
+      (en ? " points" : "ポイント") + "<br>",
+    (en ? "Priority Area Improvement: " : "優先エリア改善：") +
+      priority + "<br>",
+    (en ? "Total Additional APs: " : "追加設置数：") +
+      result.placed.length + (en ? "" : "台") + "<br>",
+    (en ? "Evaluation: " : "評価：") +
+      evaluation + "<br>",
+    '<button id="applyOptimization" class="primary" style="width:100%;margin-top:8px">' +
+      (en ? "Apply This Placement" : "この配置を適用") +
+      "</button>"
+  ].join("");
+
+  element.innerHTML = html;
 
   $("applyOptimization").addEventListener("click", () => {
     applyOptimizationResult(result);
   });
 }
-
 /* =========================================================
    15. 一括再計算
 ========================================================= */
