@@ -3796,16 +3796,15 @@ let currencyInitialized = false;
   };
 
 
-  function translatePage() {
+  function translatePage(root) {
     if (!currencyInitialized) {
   convertBudgetInput(currentLanguage);
   currencyInitialized = true;
 }
     const walker = document.createTreeWalker(
-      document.body,
-      NodeFilter.SHOW_TEXT
-    );
-
+  root || document.body,
+  NodeFilter.SHOW_TEXT
+);
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
@@ -3848,11 +3847,21 @@ let currencyInitialized = false;
 });
   let translationTimer = null;
 
-const observer = new MutationObserver(function () {
+const observer = new MutationObserver(function (records) {
   clearTimeout(translationTimer);
 
   translationTimer = setTimeout(function () {
-    translatePage();
+    const targets = new Set();
+
+    records.forEach(function (record) {
+      if (record.target && record.target.nodeType === 1) {
+        targets.add(record.target);
+      }
+    });
+
+    targets.forEach(function (target) {
+      translatePage(target);
+    });
   }, 100);
 });
 
