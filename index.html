@@ -1949,14 +1949,17 @@ function showOptimizationResult(result) {
 
 function updateAssumptionSummary() {
   const settings = getSettings();
+  const en = document.documentElement.lang === "en";
 
   $("assumptionSummary").innerHTML =
-    `モデル版：${MODEL_VERSION}<br>` +
-    `周波数：${settings.frequencyMHz}MHz<br>` +
-    `距離減衰指数：${settings.pathLossExponent}<br>` +
-    `階層間減衰：${settings.floorLossPerFloor}dB/階<br>` +
-    `カバー判定：${settings.coverageThreshold}dBm<br>` +
-    `<b>推定値であり、実測による保証値ではありません。</b>`;
+    (en ? `Model Version: ${MODEL_VERSION}<br>` : `モデル版：${MODEL_VERSION}<br>`) +
+    (en ? `Frequency: ${settings.frequencyMHz} MHz<br>` : `周波数：${settings.frequencyMHz}MHz<br>`) +
+    (en ? `Path Loss Exponent: ${settings.pathLossExponent}<br>` : `距離減衰指数：${settings.pathLossExponent}<br>`) +
+    (en ? `Inter-floor Attenuation: ${settings.floorLossPerFloor} dB/floor<br>` : `階層間減衰：${settings.floorLossPerFloor}dB/階<br>`) +
+    (en ? `Coverage Threshold: ${settings.coverageThreshold} dBm<br>` : `カバー判定：${settings.coverageThreshold}dBm<br>`) +
+    (en
+      ? `<b>These results are estimates and do not guarantee actual network performance.</b>`
+      : `<b>推定値であり、実測による保証値ではありません。</b>`);
 }
 // ============================================================
 // 15. 描画・操作・出力・初期化
