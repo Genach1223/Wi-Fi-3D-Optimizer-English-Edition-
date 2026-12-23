@@ -3007,7 +3007,8 @@ function updateBudgetDisplay() {
     targetLabel.textContent = target + "%";
   }
 }
-
+window.updateProfileInfo = updateProfileInfo;
+window.updateBudgetDisplay = updateBudgetDisplay;
 // ---------- 統計表示 ----------
 
 function updateDetailedStatistics() {
@@ -3859,8 +3860,8 @@ function convertBudgetInput(nextLanguage) {
   currentLanguage = nextLanguage;
   translatePage();
 
-  updateProfileInfo();
-  updateBudgetDisplay();
+  window.updateProfileInfo();
+window.updateBudgetDisplay();
 });
   let translationTimer = null;
 
@@ -3887,8 +3888,7 @@ observer.observe(document.body, {
   subtree: true
 });
   translatePage();
-updateProfileInfo();
-updateBudgetDisplay();
+
 })();
 </script>
 </body>
