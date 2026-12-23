@@ -505,7 +505,6 @@ body.dev-mode .dev-only {
 
       <div class="field">
         <label for="targetCoverage">目標カバー率（%）</label>
-        <label for="targetCoverage">目標カバー率（%）</label>
         <input id="targetCoverage" type="number"
           min="1" max="100" value="90">
       </div>
@@ -3831,10 +3830,16 @@ if (document.readyState !== "loading") {
   }
 
     button.addEventListener("click", function () {
-    currentLanguage = currentLanguage === "en" ? "ja" : "en";
-    translatePage();
-  });
+  const nextLanguage = currentLanguage === "en" ? "ja" : "en";
 
+  convertBudgetInput(nextLanguage);
+
+  currentLanguage = nextLanguage;
+  translatePage();
+
+  updateProfileInfo();
+  updateBudgetDisplay();
+});
   const observer = new MutationObserver(function () {
     translatePage();
   });
