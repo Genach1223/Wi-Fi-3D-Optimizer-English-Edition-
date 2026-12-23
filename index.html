@@ -498,11 +498,13 @@ body.dev-mode .dev-only {
         <label for="budget">予算（円）</label>
         <input id="budget" type="number"
           min="0" step="10000" value="300000">
-     <div class="small muted" id="exchangeRateNote">
-  固定為替レート：1 USD = 161.60 JPY（2026年12月23日時点）。USD表示はこの固定レートに基づく概算です。
-</div>
-   
+        <div class="small muted" id="exchangeRateNote">
+          固定為替レート：1 USD = 161.60 JPY（2026年12月23日時点）。USD表示はこの固定レートに基づく概算です。
+        </div>
+      </div>
+
       <div class="field">
+        <label for="targetCoverage">目標カバー率（%）</label>
         <label for="targetCoverage">目標カバー率（%）</label>
         <input id="targetCoverage" type="number"
           min="1" max="100" value="90">
@@ -2982,10 +2984,11 @@ function updateProfileInfo() {
   state.selectedProfile = profileId;
 
   el.textContent =
-   profile.model + " / " + yen(profile.price) + " / " +
-  (document.documentElement.lang === "en"
-    ? "Provisional Value"
-    : "仮登録値");
+    profile.model + " / " + yen(profile.price) + " / " +
+    (document.documentElement.lang === "en"
+      ? "Provisional Value"
+      : "仮登録値");
+}
 
 function updateBudgetDisplay() {
   const budget = getBudgetJPY();
@@ -2996,14 +2999,14 @@ function updateBudgetDisplay() {
 
   const budgetLabel = getElement("budgetValue");
   if (budgetLabel) {
-   budgetLabel.textContent = yen(budget);
+    budgetLabel.textContent = yen(budget);
+  }
 
   const targetLabel = getElement("targetCoverageValue");
   if (targetLabel) {
-    targetLabel.textContent = `${target}%`;
+    targetLabel.textContent = target + "%";
   }
 }
-
 
 // ---------- 統計表示 ----------
 
@@ -3385,7 +3388,6 @@ function registerEvents() {
   });
 
   on("runOptimization", "click", () => {
-    state.budget = Number(getElement("budget")?.value || 0);
     state.budget = getBudgetJPY();
 
     state.optimizationMode =
