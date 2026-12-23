@@ -3590,6 +3590,7 @@ if (document.readyState !== "loading") {
 
   let currentLanguage = "en";
 
+  
   const translations = {
     "建物別 AP配置・電波推定・予算最適化ツール":
       "Multi-floor Wi-Fi AP Planning & Optimization Tool",
@@ -3604,8 +3605,102 @@ if (document.readyState !== "loading") {
     "08. データ出力": "08. Data Export",
     "09. 建物全体 3D表示": "09. Full Building 3D View",
     "10. フロア比較": "10. Floor Comparison",
-    "11. 電波計算・評価結果": "11. RF Calculation & Results"
+    "11. 電波計算・評価結果": "11. RF Calculation & Results",
+
+    "階数": "Number of Floors",
+    "階高（m）": "Floor Height (m)",
+    "各階の建物形状": "Building Shape for Each Floor",
+    "区画幅（m）": "Cell Width (m)",
+    "区画奥行（m）": "Cell Depth (m)",
+    "建物データを読み込み中": "Loading building data...",
+    "建物設定を適用": "Apply Building Settings",
+
+    "周波数帯": "Frequency Band",
+    "建物環境": "Building Environment",
+    "一般的なRC造": "Typical Reinforced Concrete",
+    "木造": "Wooden Structure",
+    "鉄骨造": "Steel Frame",
+    "カスタム": "Custom",
+    "距離減衰指数 n：": "Path Loss Exponent n: ",
+    "階層間減衰（dB/階）：": "Inter-floor Attenuation (dB/floor): ",
+    "カバー判定基準": "Coverage Threshold",
+    "RF計算値は暫定モデルによる推定値です。": "RF values are estimates based on a provisional model.",
+    "壁材・壁厚・家具・人体・電波干渉・端末性能は": "Wall materials, wall thickness, furniture, people, interference, and device performance",
+    "初期モデルでは個別に再現しません。": "are not individually modeled in the initial version.",
+    "実測値による検証が必要です。": "Validation using actual measurements is required.",
+
+    "新規設置するAP機種": "AP Model for New Installation",
+    "予算（円）": "Budget (JPY)",
+    "目標カバー率（%）": "Target Coverage (%)",
+    "機種情報を読み込み中": "Loading device information...",
+
+    "操作する階": "Floor to Edit",
+    "優先度": "Priority",
+    "通常": "Normal",
+    "中優先": "Medium Priority",
+    "高優先": "High Priority",
+    "AP設置": "Add AP",
+    "AP削除": "Remove AP",
+    "優先指定": "Set Priority",
+    "通常モード：区画の情報を確認できます。": "Normal Mode: Select a cell to view its information.",
+    "選択中区画": "Selected Cell",
+    "まだ選択されていません": "No cell selected",
+    "デモ配置": "Demo Placement",
+    "再計算": "Recalculate",
+    "AP全消去": "Remove All APs",
+    "優先度リセット": "Reset Priorities",
+
+    "RSSIヒートマップ": "RSSI Heatmap",
+    "区画表示": "Cell View",
+    "優先度表示": "Priority View",
+    "表示階": "Displayed Floor",
+    "区画をタップしてAP設置・削除・優先度指定を行います。": "Tap a cell to add or remove an AP, or set its priority.",
+
+    "評価方針": "Optimization Strategy",
+    "予算重視": "Budget Focus",
+    "優先エリア重視": "Priority Area Focus",
+    "機種選択方式": "AP Selection Mode",
+    "固定機種": "Fixed Model",
+    "混合機種": "Mixed Models",
+    "予算内でAP配置を最適化": "Optimize AP Placement Within Budget",
+    "最適化はまだ実行されていません。": "Optimization has not been run yet.",
+
+    "AP総数": "Total APs",
+    "合計費用": "Total Cost",
+    "全体カバー率": "Overall Coverage",
+    "優先エリア": "Priority Areas",
+    "対象なし": "None",
+    "予算残額": "Remaining Budget",
+    "目標達成": "Target Achievement",
+    "未計算": "Not Calculated",
+    "機種別内訳：未計算": "Model Breakdown: Not Calculated",
+
+    "CSV出力": "Export CSV",
+    "JSON出力": "Export JSON",
+    "PDF・印刷": "PDF / Print",
+    "出力データには計算条件と推定値であることを明記します。": "Exported data includes calculation settings and clearly identifies estimates.",
+    "PDFはブラウザの印刷機能を使用します。": "PDF uses the browser's print function.",
+
+    "全館表示": "Show Entire Building",
+    "RSSI表示": "Show RSSI",
+    "壁表示切替": "Toggle Walls",
+    "視点リセット": "Reset View",
+    "■ 良好（-67以上）": "■ Good (-67 or higher)",
+    "■ 注意（-75以上）": "■ Fair (-75 or higher)",
+    "■ 弱い（-75未満）": "■ Weak (below -75)",
+
+    "RSSI比較": "RSSI Comparison",
+    "電波範囲比較": "Coverage Range Comparison",
+    "フロア比較": "Floor Comparison",
+    "計算結果を表示します。": "Calculation results will be displayed here.",
+
+    "評価区画数": "Total Cells Evaluated",
+    "カバー区画数": "Covered Cells",
+    "不足区画数": "Uncovered Cells",
+    "RSSI分布：未計算": "RSSI Distribution: Not Calculated",
+    "計算条件を読み込み中": "Loading calculation settings..."
   };
+
 
   function translatePage() {
     const walker = document.createTreeWalker(
