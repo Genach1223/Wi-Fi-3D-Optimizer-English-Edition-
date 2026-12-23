@@ -1065,6 +1065,7 @@ window.convertBudgetInput = function(nextLanguage) {
     input.step = "10000";
   }
 };
+window.dispatchEvent(new Event("wifiBudgetReady"));
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -3656,6 +3657,7 @@ if (document.readyState !== "loading") {
 
   let currentLanguage = "en";
 let currencyInitialized = false;
+let currencyInitWaiting = false;
 
   
   const translations = {
@@ -3797,9 +3799,18 @@ let currencyInitialized = false;
 
 
   function translatePage(root) {
-    if (!currencyInitialized) {
-  window.convertBudgetInput(currentLanguage);
-  currencyInitialized = true;
+   if (!currencyInitialized) {
+  if (typeof window.convertBudgetInput === "function") {
+    window.convertBudgetInput(currentLanguage);
+    currencyInitialized = true;
+  } else if (!currencyInitWaiting) {
+    currencyInitWaiting = true;
+    window.addEventListener("wifiBudgetReady", function () {
+      window.convertBudgetInput(currentLanguage);
+      currencyInitialized = true;
+      currencyInitWaiting = false;
+    }, { once: true });
+  }
 }
     const walker = document.createTreeWalker(
   root || document.body,
