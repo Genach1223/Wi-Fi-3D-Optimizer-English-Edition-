@@ -3218,8 +3218,8 @@ function exportPDF() {
     return `
       <tr>
         <td>${ap.id}</td>
-        <td>${profile?.manufacturer || "未登録"}</td>
-        <td>${profile?.model || "未登録"}</td>
+     <td>${profile?.manufacturer || (isEnglish ? "Unregistered" : "未登録")}</td>
+<td>${profile?.model || (isEnglish ? "Unregistered" : "未登録")}</td>
       <td>${yen(profile?.price || 0)}</td>
       </tr>
     `;
