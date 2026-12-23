@@ -3104,16 +3104,16 @@ function downloadFile(filename, content, mimeType) {
 
 function exportCSV() {
   const rows = [
-    [
-      "区画ID",
-      "階",
-      "X座標(m)",
-      "Z座標(m)",
-      "優先度",
-      "RSSI(dBm)",
-      "最強AP ID",
-      "AP機種"
-    ]
+[
+  "Zone ID",
+  "Floor",
+  "X Coordinate (m)",
+  "Z Coordinate (m)",
+  "Priority",
+  "RSSI (dBm)",
+  "Strongest AP ID",
+  "AP Model"
+]
   ];
 
   state.zones.forEach(zone => {
