@@ -3211,8 +3211,8 @@ function exportJSON() {
 function exportPDF() {
   const isEnglish = document.documentElement.lang === "en";
   const stats = calculateStatistics();
-    
-  const stats = calculateStatistics();
+
+  const apRows = getAPList().map(ap => {
 
   const apRows = getAPList().map(ap => {
     const profile = getAPProfile(ap);
