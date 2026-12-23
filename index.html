@@ -3181,13 +3181,21 @@ function exportJSON() {
       result: getZoneResult(zone.id)
     })),
 
-    assumptions: [
-      "本結果は設定条件に基づく推定値です。",
-      "壁材・壁厚・家具・人体・干渉・チャネル競合は初期モデルに含みません。",
-      "アンテナ利得など未確認の機種仕様は暫定値として扱います。",
-      "実際の通信品質を保証するものではありません。",
-      "詳細設計には現地調査・測定・専門家確認が必要です。"
-    ]
+        assumptions: document.documentElement.lang === "en"
+      ? [
+          "These results are estimates based on the configured conditions, not measured values.",
+          "Wall materials, wall thickness, furniture, people, interference, and channel contention are not individually modeled in the current version.",
+          "Unverified device specifications, including antenna gain and transmit power, are treated as provisional values.",
+          "Actual Wi-Fi performance and communication quality are not guaranteed.",
+          "An on-site survey, RF measurements, and professional review are required for detailed network design."
+        ]
+      : [
+          "本結果は設定条件に基づく推定値です。",
+          "壁材・壁厚・家具・人体・干渉・チャネル競合は初期モデルに含みません。",
+          "アンテナ利得など未確認の機種仕様は暫定値として扱います。",
+          "実際の通信品質を保証するものではありません。",
+          "詳細設計には現地調査・測定・専門家確認が必要です。"
+        ]
   };
 
   downloadFile(
@@ -3299,14 +3307,29 @@ function exportPDF() {
         <tr><th>カバー判定基準</th><td>${state.rfSettings.coverageThreshold} dBm</td></tr>
       </table>
 
-      <div class="note">
-        <strong>重要：推定結果に関する注意</strong><br>
-        本レポートは設定条件に基づく簡易推定です。
-        壁材・壁厚・家具・人体・干渉・チャネル競合・端末性能・
-        現地の反射や遮蔽などは初期モデルに含まれていません。
-        実際の通信品質を保証するものではありません。
-        導入前には現地調査、電波測定および専門家による確認が必要です。
-        機種価格・送信出力などの未確認値は暫定値です。
+            <div class="note">
+        ${
+          document.documentElement.lang === "en"
+            ? `
+              <strong>Important: Limitations of Estimated Results</strong><br>
+              This report provides simplified estimates based on the configured conditions.
+              Wall materials, wall thickness, furniture, people, interference, channel contention,
+              client device performance, and actual signal reflection or obstruction
+              are not individually modeled in the current version.
+              These results are estimates, not measured values, and do not guarantee actual Wi-Fi performance.
+              An on-site survey, RF measurements, and professional review are required before deployment.
+              Unverified device specifications, prices, and transmit power values are provisional.
+            `
+            : `
+              <strong>重要：推定結果に関する注意</strong><br>
+              本レポートは設定条件に基づく簡易推定です。
+              壁材・壁厚・家具・人体・干渉・チャネル競合・端末性能・
+              現地の反射や遮蔽などは初期モデルに含まれていません。
+              実際の通信品質を保証するものではありません。
+              導入前には現地調査、電波測定および専門家による確認が必要です。
+              機種価格・送信出力などの未確認値は暫定値です。
+            `
+        }
       </div>
 
       <script>
