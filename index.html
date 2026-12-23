@@ -1050,7 +1050,7 @@ function getBudgetJPY() {
     : amount;
 }
 
-function convertBudgetInput(nextLanguage) {
+window.convertBudgetInput = function(nextLanguage) {
   const input = getElement("budget");
   if (!input) return;
 
@@ -1064,7 +1064,7 @@ function convertBudgetInput(nextLanguage) {
     input.value = Math.round(amount * USD_JPY_RATE);
     input.step = "10000";
   }
-}
+};
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -3798,7 +3798,7 @@ let currencyInitialized = false;
 
   function translatePage(root) {
     if (!currencyInitialized) {
-  convertBudgetInput(currentLanguage);
+  window.convertBudgetInput(currentLanguage);
   currencyInitialized = true;
 }
     const walker = document.createTreeWalker(
@@ -3837,7 +3837,7 @@ let currencyInitialized = false;
     button.addEventListener("click", function () {
   const nextLanguage = currentLanguage === "en" ? "ja" : "en";
 
-  convertBudgetInput(nextLanguage);
+ window.convertBudgetInput(nextLanguage);
 
   currentLanguage = nextLanguage;
   translatePage();
