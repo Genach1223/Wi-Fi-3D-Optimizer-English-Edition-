@@ -3209,7 +3209,9 @@ function exportJSON() {
 // ---------- PDF相当の提案書出力 ----------
 
 function exportPDF() {
-    alert("PDF function started");
+  const isEnglish = document.documentElement.lang === "en";
+  const stats = calculateStatistics();
+    
   const stats = calculateStatistics();
 
   const apRows = getAPList().map(ap => {
@@ -3227,10 +3229,10 @@ function exportPDF() {
 
   const report = `
     <!DOCTYPE html>
-    <html lang="ja">
+<html lang="${isEnglish ? "en" : "ja"}">
     <head>
       <meta charset="UTF-8">
-      <title>Wi-Fi配置検討レポート</title>
+  <title>${isEnglish ? "Wi-Fi Deployment Planning Report" : "Wi-Fi配置検討レポート"}</title>
       <style>
         body {
           font-family: sans-serif;
