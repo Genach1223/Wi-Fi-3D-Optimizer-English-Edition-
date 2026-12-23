@@ -1855,21 +1855,10 @@ function showOptimizationResult(result) {
   const element = $("optimizationResult");
   if (!element || !result) return;
 
+  const en = document.documentElement.lang === "en";
+
   element.innerHTML =
-    `<b>${result.reached ? "目標達成" : "目標未達"}</b><br>` +
-    `設置AP追加：${result.placed.length}台<br>` +
-    `使用予算：${yen(result.spent)}<br>` +
-    `残予算：${yen(result.remaining)}<br>` +
-    `全体カバー率：${result.initialCoverage.toFixed(1)}% → ${result.stats.coverage.toFixed(1)}%<br>` +
-    `改善量：+${result.improvement.toFixed(1)}ポイント<br>` +
-    `優先エリア改善：${
-      result.priorityImprovement === null
-        ? "対象なし"
-        : "+" + result.priorityImprovement.toFixed(1) + "ポイント"
-    }<br>` +
-    `追加設置数：${result.placed.length}台<br>` +
-    `評価：${result.reason}<br>` +
-    `<button id="applyOptimization" class="primary" style="width:100%;margin-top:8px">この配置を適用</button>`;
+    `DIL0DIL1
 
   $("applyOptimization").addEventListener("click", () => {
     applyOptimizationResult(result);
