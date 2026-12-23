@@ -3220,7 +3220,7 @@ function exportPDF() {
         <td>${ap.id}</td>
         <td>${profile?.manufacturer || "未登録"}</td>
         <td>${profile?.model || "未登録"}</td>
-        <td>${(profile?.price || 0).toLocaleString("ja-JP")}円</td>
+      <td>${yen(profile?.price || 0)}</td>
       </tr>
     `;
   }).join("");
@@ -3287,26 +3287,25 @@ function exportPDF() {
         <tr><th>${isEnglish ? "Overall Coverage" : "全体カバー率"}</th><td>${stats.coverage.toFixed(1)}%</td></tr>
         <tr><th>${isEnglish ? "Priority Area Coverage" : "優先エリアカバー率"}</th><td>${stats.priorityCoverage === null ? (isEnglish ? "None" : "対象なし") : stats.priorityCoverage.toFixed(1) + "%"}</td></tr>
       </table>  
-      </table>
 
-      <h2>3. AP機種一覧</h2>
+          <h2>3. ${isEnglish ? "AP Model List" : "AP機種一覧"}</h2>
       <table>
         <tr>
           <th>AP ID</th>
-          <th>メーカー</th>
-          <th>機種</th>
-          <th>価格</th>
+          <th>${isEnglish ? "Manufacturer" : "メーカー"}</th>
+          <th>${isEnglish ? "Model" : "機種"}</th>
+          <th>${isEnglish ? "Price" : "価格"}</th>
         </tr>
-        ${apRows || "<tr><td colspan='4'>AP未設置</td></tr>"}
+        ${apRows || `<tr><td colspan="4">${isEnglish ? "No APs installed" : "AP未設置"}</td></tr>`}
       </table>
 
-      <h2>4. RF計算条件</h2>
+      <h2>4. ${isEnglish ? "RF Calculation Settings" : "RF計算条件"}</h2>
       <table>
-        <tr><th>周波数帯</th><td>${state.rfSettings.band} GHz</td></tr>
-        <tr><th>環境プリセット</th><td>${state.rfSettings.environment}</td></tr>
-        <tr><th>距離減衰指数</th><td>${state.rfSettings.pathLossExponent}</td></tr>
-        <tr><th>階層間減衰</th><td>${state.rfSettings.floorLossPerFloor} dB/階</td></tr>
-        <tr><th>カバー判定基準</th><td>${state.rfSettings.coverageThreshold} dBm</td></tr>
+        <tr><th>${isEnglish ? "Frequency Band" : "周波数帯"}</th><td>${state.rfSettings.band} GHz</td></tr>
+        <tr><th>${isEnglish ? "Environment Preset" : "環境プリセット"}</th><td>${state.rfSettings.environment}</td></tr>
+        <tr><th>${isEnglish ? "Path Loss Exponent" : "距離減衰指数"}</th><td>${state.rfSettings.pathLossExponent}</td></tr>
+        <tr><th>${isEnglish ? "Inter-floor Attenuation" : "階層間減衰"}</th><td>${state.rfSettings.floorLossPerFloor} dB${isEnglish ? "/floor" : "/階"}</td></tr>
+        <tr><th>${isEnglish ? "Coverage Threshold" : "カバー判定基準"}</th><td>${state.rfSettings.coverageThreshold} dBm</td></tr>
       </table>
 
             <div class="note">
