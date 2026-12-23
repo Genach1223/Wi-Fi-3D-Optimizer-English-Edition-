@@ -361,8 +361,9 @@ body.dev-mode .dev-only {
   </div>
     <div style="display:flex;align-items:center;gap:10px">
     <div class="small muted">MODEL v1.0</div>
+    <button id="languageToggle" type="button">日本語</button>
     <button id="devModeToggle" type="button">開発者モード：OFF</button>
-  </div>
+</div>
 </header>
 
 <main>
@@ -3580,6 +3581,69 @@ if (document.readyState !== "loading") {
       ? "開発者モード：ON"
       : "開発者モード：OFF";
   });
+})();
+</script>
+  <script>
+(function () {
+  const button = document.getElementById("languageToggle");
+  if (!button) return;
+
+  let currentLanguage = "en";
+
+  const translations = {
+    "建物別 AP配置・電波推定・予算最適化ツール":
+      "Multi-floor Wi-Fi AP Planning & Optimization Tool",
+    "開発者モード：OFF": "Developer Mode: OFF",
+    "01. 建物設定": "01. Building Settings",
+    "02. 電波計算条件": "02. RF Calculation Settings",
+    "03. AP機種・予算": "03. AP Models & Budget",
+    "04. AP配置操作": "04. AP Placement",
+    "05. フロア別 2D操作": "05. Floor-by-Floor 2D View",
+    "06. 配置最適化": "06. Placement Optimization",
+    "07. 配置・費用統計": "07. Placement & Cost Statistics",
+    "08. データ出力": "08. Data Export",
+    "09. 建物全体 3D表示": "09. Full Building 3D View",
+    "10. フロア比較": "10. Floor Comparison",
+    "11. 電波計算・評価結果": "11. RF Calculation & Results"
+  };
+
+  function translatePage() {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest("script, style")) continue;
+
+      if (node.__originalText === undefined) {
+        node.__originalText = node.nodeValue;
+      }
+
+      const original = node.__originalText;
+      const key = original.trim();
+
+      if (currentLanguage === "en" && translations[key]) {
+        node.nodeValue = original.replace(key, translations[key]);
+      } else {
+        node.nodeValue = original;
+      }
+    }
+
+    button.textContent =
+      currentLanguage === "en" ? "日本語" : "English";
+
+    document.documentElement.lang = currentLanguage;
+  }
+
+  button.addEventListener("click", function () {
+    currentLanguage = currentLanguage === "en" ? "ja" : "en";
+    translatePage();
+  });
+
+  translatePage();
 })();
 </script>
 </body>
