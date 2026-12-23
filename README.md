@@ -1,8 +1,21 @@
-# Wi-Fi-3D-Optimizer-English-Edition-
+Wi-Fi 3D Optimizer
+
+A 3D-based Wi-Fi Access Point Placement and Optimization Simulator
+
+Demo: https://genach1223.github.io/Wi-Fi-3D-Optimizer-English-Edition-/
+
+Project Overview
+
+Wi-Fi 3D Optimizer is an independently developed software project designed to help evaluate Wi-Fi access point placement in multi-floor buildings.
+
+It provides 3D building visualization, access point placement, signal coverage estimation, priority-area evaluation, and budget-aware optimization.
+
+Simulation results are estimates based on configured assumptions. They do not guarantee actual network performance.
+
 Copyright and Proprietary Rights Notice
 
 Project: Wi-Fi 3D Optimizer
-Copyright: © 2026 [Copyright Holder]. All Rights Reserved.
+Copyright: © 2026 Genach1223. All Rights Reserved.
 
 Wi-Fi 3D Optimizer is an independently developed software project.
 
@@ -15,3 +28,7 @@ Public access to the application or its source code does not constitute a licens
 This notice does not claim exclusive rights over general ideas, mathematical principles, algorithms, methods, or functionality that are not protected by applicable intellectual property laws.
 
 Third-party materials, libraries, and components remain subject to their respective licenses and terms.
+
+Third-Party Components
+
+This project uses third-party libraries and components, which remain subject to their respective licenses and terms. See the relevant license information for each component.
