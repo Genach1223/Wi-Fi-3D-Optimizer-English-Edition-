@@ -3654,7 +3654,7 @@ if (document.readyState !== "loading") {
   const button = document.getElementById("languageToggle");
   if (!button) return;
 
-  let currentLanguage = "en";
+  let currencyInitialized = false;
 
   
   const translations = {
@@ -3696,7 +3696,8 @@ if (document.readyState !== "loading") {
     "実測値による検証が必要です。": "Validation using actual measurements is required.",
 
     "新規設置するAP機種": "AP Model for New Installation",
-    "予算（円）": "Budget (JPY)",
+"予算（円）": "Budget (USD)",
+"固定為替レート：1 USD = 161.60 JPY（2026年12月23日時点）。USD表示はこの固定レートに基づく概算です。": "Fixed Exchange Rate: 1 USD = 161.60 JPY (as of December 23, 2026). USD amounts are approximate conversions based on this fixed rate.",
     "目標カバー率（%）": "Target Coverage (%)",
     "機種情報を読み込み中": "Loading device information...",
 
@@ -3795,6 +3796,10 @@ if (document.readyState !== "loading") {
 
 
   function translatePage() {
+    if (!currencyInitialized) {
+  convertBudgetInput(currentLanguage);
+  currencyInitialized = true;
+}
     const walker = document.createTreeWalker(
       document.body,
       NodeFilter.SHOW_TEXT
