@@ -3210,6 +3210,12 @@ function exportJSON() {
 
 function exportPDF() {
   const isEnglish = document.documentElement.lang === "en";
+    const environmentLabels = {
+    rc: isEnglish ? "Typical Reinforced Concrete" : "一般的なRC造",
+    wood: isEnglish ? "Wooden Structure" : "木造",
+    steel: isEnglish ? "Steel Frame" : "鉄骨造",
+    custom: isEnglish ? "Custom" : "カスタム"
+  };
   const stats = calculateStatistics();
 
   const apRows = getAPList().map(ap => {
