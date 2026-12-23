@@ -31,4 +31,4 @@ Third-party materials, libraries, and components remain subject to their respect
 
 Third-Party Components
 
-This project uses third-party libraries and components, which remain subject to their respective licenses and terms. See the relevant license information for each component.
+This project uses third-party libraries and components, which remain subject to their respective licenses and terms.See THIRD-PARTY-NOTICES.md for details of the identified third-party components and their license terms.
