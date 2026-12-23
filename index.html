@@ -3758,9 +3758,18 @@ if (document.readyState !== "loading") {
     document.documentElement.lang = currentLanguage;
   }
 
-  button.addEventListener("click", function () {
+    button.addEventListener("click", function () {
     currentLanguage = currentLanguage === "en" ? "ja" : "en";
     translatePage();
+  });
+
+  const observer = new MutationObserver(function () {
+    translatePage();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
   });
 
   translatePage();
