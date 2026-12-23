@@ -3224,7 +3224,7 @@ function exportPDF() {
     return `
       <tr>
         <td>${ap.id}</td>
-     <td>${profile?.manufacturer || (isEnglish ? "Unregistered" : "未登録")}</td>
+     <td>${profile?.manufacturer === "仮登録" ? (isEnglish ? "Provisional" : "仮登録") : (profile?.manufacturer || (isEnglish ? "Unregistered" : "未登録"))}</td>
 <td>${profile?.model || (isEnglish ? "Unregistered" : "未登録")}</td>
       <td>${yen(profile?.price || 0)}</td>
       </tr>
@@ -3308,7 +3308,7 @@ function exportPDF() {
       <h2>4. ${isEnglish ? "RF Calculation Settings" : "RF計算条件"}</h2>
       <table>
         <tr><th>${isEnglish ? "Frequency Band" : "周波数帯"}</th><td>${state.rfSettings.band} GHz</td></tr>
-        <tr><th>${isEnglish ? "Environment Preset" : "環境プリセット"}</th><td>${state.rfSettings.environment}</td></tr>
+        <tr><th>${isEnglish ? "Environment Preset" : "環境プリセット"}</th><td>${environmentLabels[state.rfSettings.environment] || state.rfSettings.environment}</td></tr>
         <tr><th>${isEnglish ? "Path Loss Exponent" : "距離減衰指数"}</th><td>${state.rfSettings.pathLossExponent}</td></tr>
         <tr><th>${isEnglish ? "Inter-floor Attenuation" : "階層間減衰"}</th><td>${state.rfSettings.floorLossPerFloor} dB${isEnglish ? "/floor" : "/階"}</td></tr>
         <tr><th>${isEnglish ? "Coverage Threshold" : "カバー判定基準"}</th><td>${state.rfSettings.coverageThreshold} dBm</td></tr>
@@ -3345,7 +3345,6 @@ function exportPDF() {
     </body>
     </html>  `;
 
-  alert("PDF report generated");
   const win = window.open("", "_blank");
 
   if (!win) {
